@@ -43,6 +43,22 @@ The framerate is unfortunately capped at 60 frames by the browser, so the only w
 
 It can be seen however that the highest resolution possible is desirable, and as such different techniques can be used
 
+
+# Comparing different number of objects on the CPU implementation
+
+Tests will be conducted to see the performance impact of different number of objects compared to the different resolution test.
+
+![](https://github.com/Bugulet/TTT-redo/blob/master/ttt-photos/metaballnumberCPU.png?raw=true)
+
+## **Analysis**
+The current tests are consistent with the resolution ones, as we can see a hard decline in from the 60x40 resolution onwards.
+The reason for this is not the lack of computational power, but the way that JavaScript operates.
+JavaScript is a single threaded language, that albeit, with the optimizations of the V8 engine is pretty fast, it can not compare with more low level languages that give more control to the programmer, as such, a CPU implementation of metaballs with high enough resolution using JavaScript can not be achieved without big performance costs, unless some other algorithms are involved.
+
+# Visual fidelity with different resolutions
+
+As can be seen in the images below, we have to strive for bigger and better resolutions for our simulation, but unfortunately this cannot be achieved without using some optimization
+
 ![](https://github.com/Bugulet/TTT-redo/blob/master/ttt-photos/34x22.png?raw=true)
 
 ![](https://github.com/Bugulet/TTT-redo/blob/master/ttt-photos/60x40.png?raw=true)
@@ -52,3 +68,26 @@ It can be seen however that the highest resolution possible is desirable, and as
 ![](https://github.com/Bugulet/TTT-redo/blob/master/ttt-photos/180x120.png?raw=true)
 
 ![](https://github.com/Bugulet/TTT-redo/blob/master/ttt-photos/360x240.png?raw=true)
+
+# Performance improvements on the CPU implementation
+
+One of the most used combination of algorithms when we are talking about generating geometry from voxel (or in our case pixel) data is the use of marching squares and linear interpolation
+
+[This article](http://jamie-wong.com/2014/08/19/metaballs-and-marching-squares/) talks about the aforementioned algorithms in great detail, and can be used to fake a pixel perfect metaball simulation without great performance costs.
+
+![](https://github.com/Bugulet/TTT-redo/blob/master/ttt-photos/marchingSquares.png?raw=true)
+
+The first step of marching squares is crucial, although not very impressive at first glance, as just like the author suggests, we have only traded our 90-degree corners for some 45-degrees ones.
+
+What brings the point across however is the use of linear interpolation between the vertices which gives a much better simulation.
+
+![](https://github.com/Bugulet/TTT-redo/blob/master/ttt-photos/interpolation.png?raw=true)
+
+This is great news, it means that we can simulate realistic looking isosurfaces without much hassle and computational overhead, but unfortunately…this is still CPU side.
+
+As stated previously, JavaScript is a single threaded language, and as such, in a game development context, we can not afford our game loop to lag behind just for a liquid simulation, instead, we can use something that was made specifically for computing the very parallelized data that the algorithm boils down to.
+
+That something is our graphics processing unit, which sat idly until now waiting for JavaScript to run.
+
+
+
