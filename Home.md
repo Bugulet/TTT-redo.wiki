@@ -90,4 +90,25 @@ As stated previously, JavaScript is a single threaded language, and as such, in 
 That something is our graphics processing unit, which sat idly until now waiting for JavaScript to run.
 
 
+# GPU vs CPU implementation
+
+The base of the algorithm stays the same, we simply compute a sum of the distances from our current position to all the other metaballs, what changes however is the fact that we have to generalize more in order to be able to compute the metaballs using a fragment shader.
+
+![](https://github.com/Bugulet/TTT-redo/blob/master/ttt-photos/GPU%20vs%20CPU.png?raw=true)
+
+As can be seen, we no longer have a double for loop on our CPUs hands, and instead just tell each fragment to compute the sum (and some other fancy demonstrational gizmos).
+
+But how does the performance fare against our single core implementation?
+
+![](https://github.com/Bugulet/TTT-redo/blob/master/ttt-photos/GPU%20frames.png?raw=true)
+
+![](https://github.com/Bugulet/TTT-redo/blob/master/ttt-photos/200%20objects%20gpu.png?raw=true)
+
+As can be seen the shader fared quite well, breaking a sweat only because the limit of 1024 uniforms would eventually be broken, but there are ways around that.
+
+This performance is achieved with full per pixel calculation of the metaball volume, and it can still be greatly improved.
+
+The biggest killer of performance in our code is not necessarily the amount of summation we are doing, but the fact that we must use an inverse proportion for the distance, which translate to a very slow division.
+
+There are ways to circumvent this using some very useful polynomials, but when it comes to a web-based implementation for a JavaScript game, this performance is more than enough, even on mobile.
 
