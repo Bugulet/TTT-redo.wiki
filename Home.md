@@ -16,8 +16,8 @@ The processing time for this set of isosurfaces is defined by several factors, b
 
 The following prototype is built using Typescript and the P5js framework, together with some great features of ES6.
 
-# [CPU implementation](https://bugulet.com/schoolProjects/TTT/CPUmetaballs/)
-# [GPU implementation](https://bugulet.com/schoolProjects/TTT/GPUmetaballs/)
+# [CPU implementation](https://bugulet.com/schoolProjects/TTT/CPUmetaballs/index.html)
+# [GPU implementation](https://bugulet.com/schoolProjects/TTT/GPUmetaballs/index.html)
 
 **Evaluation proposal:** Performance comparison (tested with different simulation resolution and object quantity) between CPU and GPU calculation of metaballs or other simple isosurfaces using JavaScript and WebGL.
 
